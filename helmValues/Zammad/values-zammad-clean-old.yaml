@@ -1,0 +1,6 @@
+zammadConfig:
+  postgresql:
+    host: multidatabase-cluster-rw.multidatabase.svc.cluster.local
+    pass: zammad
+    port: 5432
+    user: zammad

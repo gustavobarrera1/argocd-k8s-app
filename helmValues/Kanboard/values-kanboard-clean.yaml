@@ -1,0 +1,7 @@
+env:
+  DB_DRIVER: postgres
+  DB_HOSTNAME: multidatabase-cluster-rw.multidatabase.svc.cluster.local
+  DB_PORT: 5432
+  DB_USERNAME: kanboard
+  DB_PASSWORD: kanboard
+  DB_NAME: kanboard

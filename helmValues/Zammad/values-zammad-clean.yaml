@@ -1,0 +1,10 @@
+secrets:
+  postgresql:
+    useExisting: true
+    secretName: "zammad-db-secret"
+    secretKey: "password"
+zammadConfig:
+  postgresql:
+    host: multidatabase-cluster-rw.multidatabase.svc.cluster.local
+    port: 5432
+    user: zammad

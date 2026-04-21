@@ -1,0 +1,10 @@
+controller:
+  admin:
+      userKey: username
+      passwordKey: password
+      createSecret: false
+      existingSecret: "jenkins-auth-secret"
+  prometheus:
+    enabled: true
+    serviceMonitorAdditionalLabels:
+      release: kube-prometheus-stack-dev

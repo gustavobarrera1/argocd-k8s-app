@@ -1,0 +1,12 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: jenkins-monitor
+  namespace: jenkins
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: jenkins # Revisa tus labels reales 
+  endpoints:
+  - port: http # Puerto 8080 usualmente
+    path: /prometheus/

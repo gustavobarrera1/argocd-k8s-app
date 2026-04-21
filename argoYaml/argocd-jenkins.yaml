@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: jenkins-dev
+spec:
+  destination:
+    namespace: jenkins
+    server: https://kubernetes.default.svc
+  source:
+    path: .
+    repoURL: >-
+      http://gitea-http.gitea.svc.cluster.local:3000/gitea_admin/jenkins-helm-dev.git
+    targetRevision: HEAD
+    helm:
+      valueFiles:
+        - values-jenkins-clean.yaml
+  sources: []
+  project: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: false
+      enabled: true
+    syncOptions:
+      - CreateNamespace=true

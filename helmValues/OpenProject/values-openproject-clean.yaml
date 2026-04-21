@@ -1,0 +1,32 @@
+develop: true
+dbInit:
+  resources:
+    limits:
+      memory: "1Gi"
+appInit:
+  resources:
+    limits:
+      memory: "1Gi"
+ingress:
+  enabled: false
+  tls:
+    enabled: false
+hocuspocus:
+  ingress:
+    tls:
+      enabled: false
+  allowedOpenProjectDomains:
+    - openproject.example.com
+openproject:
+  https: false
+postgresql:
+  bundled: false
+  connection:
+    host: multidatabase-cluster-rw.multidatabase.svc.cluster.local
+    port: 5432
+  auth:
+    username: "openproject"
+    database: "openproject"
+    password: "openproject"
+  options:
+    sslmode: disable

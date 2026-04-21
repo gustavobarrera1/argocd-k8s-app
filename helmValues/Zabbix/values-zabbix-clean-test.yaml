@@ -1,0 +1,12 @@
+postgresAccess:
+  existingSecretName: "zabbix-db-secret"
+  secretHostKey: host
+  secretPortKey: port
+  secretUserKey: username
+  secretPasswordKey: password
+  secretDBKey: dbname
+zabbixServer:
+  zabbixServerHA:
+    enabled: true
+postgresql:
+  enabled: false

@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: openproject-dev
+spec:
+  destination:
+    namespace: openproject
+    server: https://kubernetes.default.svc
+  source:
+    path: .
+    repoURL: >-
+      http://gitea-http.gitea.svc.cluster.local:3000/gitea_admin/openproject-helm-dev
+    targetRevision: HEAD
+    helm:
+      valueFiles:
+        - values-openproject-clean.yaml
+  sources: []
+  project: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: false
+      enabled: true
+    syncOptions:
+      - CreateNamespace=true

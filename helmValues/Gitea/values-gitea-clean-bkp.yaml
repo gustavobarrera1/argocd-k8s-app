@@ -1,0 +1,21 @@
+gitea:
+  admin:
+    existingSecret:
+    password: "43280175Osito33"
+  metrics:
+    enabled: true 
+    serviceMonitor:
+      enabled: true 
+      additionalLabels:
+        release: kube-prometheus-stack-dev
+  config:
+    database:
+      DB_TYPE: postgres
+      HOST: multidatabase-cluster-rw.multidatabase.svc.cluster.local:5432
+      NAME: gitea
+      USER: gitea
+      SSL_MODE: disable
+valkey-cluster:
+  enabled: false
+postgresql-ha:
+  enabled: false

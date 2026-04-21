@@ -1,0 +1,19 @@
+grafana:
+  envValueFrom: 
+      GF_DATABASE_PASSWORD:
+        secretKeyRef:
+          name: grafana-db-secret
+          key: password
+
+  grafana.ini: 
+    database:
+      type: postgres
+      host: multidatabase-cluster-rw.multidatabase.svc.cluster.local:5432
+      name: grafana
+      user: grafana
+      # password: se inyecta via GF_DATABASE_PASSWORD
+      ssl_mode: disable
+      max_idle_conn: 2
+      max_open_conn: 0
+      conn_max_lifetime: 14400
+      log_queries: false

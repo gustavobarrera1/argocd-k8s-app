@@ -1,0 +1,65 @@
+grafana:
+  sidecar: #!
+      dashboards: #!
+        enabled: true #!
+  envValueFrom: 
+      GF_DATABASE_PASSWORD:
+        secretKeyRef:
+          name: grafana-db-secret
+          key: password
+
+  grafana.ini: 
+    database:
+      type: postgres
+      host: multidatabase-cluster-rw.multidatabase.svc.cluster.local:5432
+      name: grafana
+      user: grafana
+      # password: se inyecta via GF_DATABASE_PASSWORD
+      ssl_mode: disable
+      max_idle_conn: 2
+      max_open_conn: 0
+      conn_max_lifetime: 14400
+      log_queries: false
+
+# -- testing cnpg chart connection
+
+enabled: true
+kubeControllerManager:
+  enabled: false
+nodeExporter:
+  enabled: false
+defaultRules:
+  create: true
+  rules:
+    alertmanager: false
+    etcd: false
+    configReloaders: false
+    general: false
+    k8s: true
+    kubeApiserver: false
+    kubeApiserverAvailability: false
+    kubeApiserverSlos: false
+    kubelet: true
+    kubeProxy: false
+    kubePrometheusGeneral: false
+    kubePrometheusNodeRecording: false
+    kubernetesApps: false
+    kubernetesResources: false
+    kubernetesStorage: false
+    kubernetesSystem: false
+    kubeScheduler: false
+    kubeStateMetrics: false
+    network: false
+    node: true
+    nodeExporterAlerting: false
+    nodeExporterRecording: true
+    prometheus: false
+    prometheusOperator: false
+prometheus:
+  prometheusSpec:
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    serviceMonitorSelectorNilUsesHelmValues: false
+    probeSelectorNilUsesHelmValues: false
+alertmanager:
+  enabled: true

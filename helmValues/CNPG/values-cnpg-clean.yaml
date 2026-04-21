@@ -1,0 +1,73 @@
+namespaceOverride: "multidatabase"
+recovery:
+  database: vault
+  pgBaseBackup:
+    database: vault
+    source:
+      database: "vault" 
+cluster:
+  roles: 
+    - name: gitea
+      ensure: present
+      login: true
+      superuser: false
+      inherit: false
+      passwordSecret:
+        name: gitea-db-secret
+
+    - name: openproject
+      ensure: present
+      login: true
+      superuser: false
+      inherit: false
+      passwordSecret:
+        name: openproject-db-secret
+
+    - name: zammad
+      ensure: present
+      login: true
+      superuser: false
+      inherit: false
+      passwordSecret:
+        name: zammad-db-secret
+
+    - name: zabbix
+      ensure: present
+      login: true
+      superuser: false
+      inherit: false
+      passwordSecret:
+        name: zabbix-db-secret
+
+    - name: grafana
+      ensure: present
+      login: true
+      superuser: false
+      inherit: false
+      passwordSecret:
+        name: grafana-db-secret
+
+    - name: kanboard
+      ensure: present
+      login: true
+      superuser: false
+      inherit: false
+      passwordSecret:
+        name: kanboard-db-secret
+
+    - name: keycloak
+      ensure: present
+      login: true
+      superuser: false
+      inherit: false
+      passwordSecret:
+        name: keycloak-db-secret
+  monitoring:
+    enabled: true
+  initdb:
+    database: vault
+    owner: "vault"
+    postInitApplicationSQLRefs:
+      secretRefs:
+      - name: vault-init-sql
+        key: init.sql

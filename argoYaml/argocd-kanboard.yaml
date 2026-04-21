@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kanboard-dev
+spec:
+  destination:
+    namespace: kanboard
+    server: https://kubernetes.default.svc
+  source:
+    path: .
+    repoURL: >-
+      http://gitea-http.gitea.svc.cluster.local:3000/gitea_admin/kanboard-helm-dev
+    targetRevision: HEAD
+    helm:
+      valueFiles:
+        - values-kanboard-clean.yaml
+  sources: []
+  project: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: false
+      enabled: true
+    syncOptions:
+      - CreateNamespace=true

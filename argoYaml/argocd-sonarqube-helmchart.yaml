@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sonarqube-dev
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sonarqube
+
+  source:
+    repoURL: https://SonarSource.github.io/helm-chart-sonarqube
+    chart: sonarqube
+    targetRevision: 2026.1.0
+    helm:
+      values: |
+        community:
+          enabled: true
+        monitoringPasscode: "43280175Osito33"
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: false
+    syncOptions:
+      - CreateNamespace=true

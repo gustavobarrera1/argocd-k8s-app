@@ -1,0 +1,30 @@
+global:
+  serverTelemetry:
+    prometheusOperator: true
+    additionalLabels:
+      release: kube-prometheus-stack-dev
+injector:
+  extraEnvironmentVars:
+    VAULT_TELEMETRY_DISABLE_HOSTNAME: "true"
+server:
+  extraArgs: "-config=/vault/userconfig/vault-postgresql-backend-config-fromfile/vault-postgresql.hcl"
+  extraVolumes: 
+  volumes: 
+    - name: plugins
+  volumeMounts: 
+    - mountPath: /vault/userconfig/vault-postgresql-backend-config-fromfile
+      name: userconfig-vault-postgresql-backend-config-fromfile
+      readOnly: true
+  dataStorage:
+    enabled: false
+  standalone:
+    enabled: "-"
+    # config: |-
+  ha:
+    enabled: true
+    replicas: 3
+    raft:
+      enabled: false
+      # config: |
+ui:
+  enabled: true
